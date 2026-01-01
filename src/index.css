@@ -4,65 +4,66 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Antunes et Fils - Design System
-   Palette: Ocre doré, gris pierre, blanc cassé, terracotta
-   Style: Artisan haut de gamme, confiance, authenticité
+/* Gramaglia - Design System Électricité
+   Palette: Bleu professionnel, Gris moderne, Blanc
+   Style: Professionnel, moderne, confiance, conformité
+   Inspiré du logo Gramaglia
 */
 
 @layer base {
   :root {
-    /* Fond crème léger pour chaleur */
-    --background: 40 20% 98%;
-    --foreground: 30 10% 15%;
+    /* Fond blanc pur pour clarté */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 20%;
 
-    /* Cartes légèrement plus blanches */
-    --card: 40 30% 99%;
-    --card-foreground: 30 10% 15%;
+    /* Cartes blanches */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 20%;
 
-    --popover: 40 30% 99%;
-    --popover-foreground: 30 10% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 20%;
 
-    /* Primary: Ocre doré - couleur signature */
-    --primary: 43 55% 54%;
-    --primary-foreground: 40 20% 98%;
+    /* Primary: Bleu professionnel du logo - couleur signature */
+    --primary: 215 70% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Gris pierre */
-    --secondary: 30 5% 92%;
-    --secondary-foreground: 30 10% 25%;
+    /* Secondary: Gris clair moderne */
+    --secondary: 215 15% 96%;
+    --secondary-foreground: 215 25% 25%;
 
-    /* Muted: tons neutres */
-    --muted: 30 10% 94%;
-    --muted-foreground: 30 8% 45%;
+    /* Muted: Gris neutre */
+    --muted: 215 10% 95%;
+    --muted-foreground: 215 15% 45%;
 
-    /* Accent: Terracotta */
-    --accent: 15 60% 55%;
-    --accent-foreground: 40 20% 98%;
+    /* Accent: Bleu foncé */
+    --accent: 215 80% 35%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Terracotta pour CTA secondaires */
-    --terracotta: 15 60% 55%;
-    --terracotta-foreground: 40 20% 98%;
+    /* Terracotta remplacé par Bleu moyen */
+    --terracotta: 215 60% 50%;
+    --terracotta-foreground: 0 0% 100%;
 
-    /* Pierre foncée pour textes importants */
-    --stone: 30 10% 25%;
-    --stone-light: 30 8% 55%;
+    /* Stone remplacée par Gris foncé */
+    --stone: 215 20% 30%;
+    --stone-light: 215 15% 55%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 40 20% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 30 15% 88%;
-    --input: 30 15% 88%;
-    --ring: 43 55% 54%;
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 215 70% 45%;
 
     --radius: 0.375rem;
 
     /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(30 10% 15% / 0.7), hsl(30 10% 15% / 0.4));
-    --gradient-gold: linear-gradient(135deg, hsl(43 55% 54%), hsl(43 45% 45%));
+    --gradient-hero: linear-gradient(135deg, hsl(215 25% 20% / 0.7), hsl(215 30% 30% / 0.5));
+    --gradient-gold: linear-gradient(135deg, hsl(215 70% 45%), hsl(215 60% 50%));
     
     /* Shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(30 10% 15% / 0.08);
-    --shadow-card: 0 8px 30px -8px hsl(30 10% 15% / 0.1);
-    --shadow-elevated: 0 20px 50px -15px hsl(30 10% 15% / 0.15);
+    --shadow-soft: 0 4px 20px -4px hsl(215 25% 20% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(215 25% 20% / 0.12);
+    --shadow-elevated: 0 20px 50px -15px hsl(215 25% 20% / 0.15);
 
     /* Transitions */
     --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);

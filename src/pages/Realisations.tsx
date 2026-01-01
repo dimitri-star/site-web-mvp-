@@ -12,54 +12,54 @@ const projects = [
   {
     id: 1,
     img: realisation1,
-    title: "Maison en pierre de taille",
-    category: "Construction neuve",
+    title: "Installation électrique neuve",
+    category: "Installation neuve",
     location: "Montauban (82)",
-    description: "Construction d'une maison individuelle en pierre de taille, alliant tradition et confort moderne.",
+    description: "Installation électrique complète d'une maison neuve avec tableau de répartition, prises et éclairages conformes aux normes NF C 15-100. Attestation Consuel obtenue.",
   },
   {
     id: 2,
     img: realisation2,
-    title: "Rénovation mur en briques",
-    category: "Rénovation",
-    location: "Corbarieu (82)",
-    description: "Restauration d'un mur intérieur en briques apparentes avec joints traditionnels.",
+    title: "Mise en conformité",
+    category: "Mise en conformité",
+    location: "Montauban (82)",
+    description: "Mise en conformité complète d'une installation électrique ancienne avec remplacement du tableau, ajout de protection différentielle et mise à la terre conforme.",
   },
   {
     id: 3,
     img: realisation3,
-    title: "Terrasse en pavés",
-    category: "Aménagement extérieur",
-    location: "Villemur (31)",
-    description: "Création d'une terrasse en pavés avec muret de soutènement et jardinières intégrées.",
+    title: "Borne de recharge VE",
+    category: "Borne VE",
+    location: "Montauban (82)",
+    description: "Installation d'une borne de recharge pour véhicule électrique en résidentiel avec puissance 7,4 kW, conforme aux normes NF EN 61851.",
   },
   {
     id: 4,
     img: realisation1,
-    title: "Extension garage",
-    category: "Construction neuve",
-    location: "Labastide (82)",
-    description: "Extension d'un garage attenant avec toiture traditionnelle et finitions soignées.",
+    title: "Rénovation électrique complète",
+    category: "Rénovation",
+    location: "Castelsarrasin (82)",
+    description: "Rénovation électrique complète d'une maison avec remplacement de l'installation, nouveau tableau et mise aux normes. Installation sécurisée et conforme.",
   },
   {
     id: 5,
     img: realisation2,
-    title: "Façade rénovée",
-    category: "Rénovation",
+    title: "Installation domotique",
+    category: "Domotique",
     location: "Montauban (82)",
-    description: "Rénovation complète d'une façade avec enduit traditionnel et reprise des encadrements.",
+    description: "Installation d'un système domotique complet : éclairage connecté, volets roulants automatisés, gestion du chauffage et pilotage à distance.",
   },
   {
     id: 6,
     img: realisation3,
-    title: "Muret de clôture",
-    category: "Aménagement extérieur",
-    location: "Corbarieu (82)",
-    description: "Construction d'un muret de clôture en pierre avec portail intégré.",
+    title: "Relamping LED professionnel",
+    category: "Éclairage",
+    location: "Moissac (82)",
+    description: "Remplacement complet de l'éclairage d'un commerce par des solutions LED performantes. Réduction de 75% de la consommation d'énergie.",
   },
 ];
 
-const categories = ["Tous", "Construction neuve", "Rénovation", "Aménagement extérieur"];
+const categories = ["Tous", "Installation neuve", "Rénovation", "Mise en conformité", "Domotique", "Borne VE", "Éclairage"];
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -88,11 +88,11 @@ const Realisations = () => {
               Nos réalisations
             </p>
             <h1 className="font-display text-4xl md:text-5xl font-semibold text-foreground mb-6">
-              Découvrez nos chantiers
+              Découvrez nos chantiers électriques
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Chaque projet est unique et témoigne de notre engagement pour la qualité. 
-              Voici quelques exemples de nos réalisations récentes.
+              Chaque projet est unique et témoigne de notre engagement pour la qualité et la conformité. 
+              Voici quelques exemples de nos réalisations récentes dans la région de Montauban.
             </p>
           </motion.div>
         </div>
@@ -238,9 +238,9 @@ const Realisations = () => {
                 </Link>
               </Button>
               <Button variant="outline" size="xl" asChild>
-                <a href="tel:0600000000">
+                <a href="tel:0563000000">
                   <Phone className="w-5 h-5" />
-                  06 00 00 00 00
+                  05 63 00 00 00
                 </a>
               </Button>
             </div>

@@ -5,16 +5,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Layout } from "@/components/Layout";
 import { useToast } from "@/hooks/use-toast";
+import { company } from "@/data/company";
 
 const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [consentRGPD, setConsentRGPD] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    if (!consentRGPD) {
+      toast({
+        title: "Consentement requis",
+        description: "Veuillez accepter le traitement de vos données pour continuer.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     setIsSubmitting(true);
     
     // Simulate form submission
@@ -71,7 +84,7 @@ const Contact = () => {
                 
                 <div className="space-y-6">
                   <a
-                    href="tel:0600000000"
+                    href="tel:0563000000"
                     className="flex items-start gap-4 group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -79,13 +92,13 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">Téléphone</p>
-                      <p className="text-primary font-medium text-lg">06 00 00 00 00</p>
+                      <p className="text-primary font-medium text-lg">05 63 00 00 00</p>
                       <p className="text-sm text-muted-foreground">Appel direct ou SMS</p>
                     </div>
                   </a>
 
                   <a
-                    href="mailto:contact@antunesetfils.fr"
+                    href="mailto:contact@electricien-gramaglia.fr"
                     className="flex items-start gap-4 group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -93,7 +106,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">Email</p>
-                      <p className="text-primary font-medium">contact@antunesetfils.fr</p>
+                      <p className="text-primary font-medium">contact@electricien-gramaglia.fr</p>
                       <p className="text-sm text-muted-foreground">Réponse sous 24h</p>
                     </div>
                   </a>
@@ -104,7 +117,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">Adresse</p>
-                      <p className="text-muted-foreground">Corbarieu (82370)</p>
+                      <p className="text-muted-foreground">Montauban (82000)</p>
                       <p className="text-sm text-muted-foreground">Tarn-et-Garonne</p>
                     </div>
                   </div>
@@ -131,7 +144,7 @@ const Contact = () => {
                   Appelez-nous directement pour discuter de votre projet.
                 </p>
                 <Button variant="secondary" size="lg" className="w-full" asChild>
-                  <a href="tel:0600000000">
+                  <a href="tel:0563000000">
                     <Phone className="w-5 h-5" />
                     Appeler maintenant
                   </a>
@@ -214,6 +227,24 @@ const Contact = () => {
                     </div>
 
                     <div className="space-y-2">
+                      <Label htmlFor="subject">Sujet *</Label>
+                      <select
+                        id="subject"
+                        name="subject"
+                        required
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <option value="">Sélectionnez un sujet</option>
+                        <option value="electricite-generale">Électricité générale</option>
+                        <option value="courants-faibles">Courants faibles</option>
+                        <option value="chauffage">Chauffage & Climatisation</option>
+                        <option value="eclairage">Éclairage / Relamping</option>
+                        <option value="borne-ve">Borne de recharge VE</option>
+                        <option value="autre">Autre</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
                       <Label htmlFor="project">Type de projet *</Label>
                       <select
                         id="project"
@@ -222,10 +253,11 @@ const Contact = () => {
                         className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       >
                         <option value="">Sélectionnez un type de projet</option>
-                        <option value="construction">Construction neuve</option>
+                        <option value="installation-neuve">Installation neuve</option>
                         <option value="renovation">Rénovation</option>
-                        <option value="extension">Extension / Agrandissement</option>
-                        <option value="exterieur">Aménagement extérieur</option>
+                        <option value="mise-en-conformite">Mise en conformité</option>
+                        <option value="mise-en-securite">Mise en sécurité</option>
+                        <option value="depannage">Dépannage</option>
                         <option value="autre">Autre</option>
                       </select>
                     </div>
@@ -241,11 +273,30 @@ const Contact = () => {
                       />
                     </div>
 
+                    <div className="flex items-start gap-3 p-4 bg-secondary/50 rounded-lg">
+                      <Checkbox
+                        id="consent-rgpd"
+                        checked={consentRGPD}
+                        onCheckedChange={(checked) => setConsentRGPD(checked === true)}
+                        className="mt-1"
+                      />
+                      <Label
+                        htmlFor="consent-rgpd"
+                        className="text-sm text-foreground/80 leading-relaxed cursor-pointer"
+                      >
+                        J'accepte que mes données personnelles soient traitées par {company.name} 
+                        dans le cadre de ma demande de contact. Ces données seront utilisées uniquement 
+                        pour répondre à ma demande et ne seront pas transmises à des tiers. 
+                        Conformément au RGPD, je dispose d'un droit d'accès, de rectification et 
+                        de suppression de mes données. *
+                      </Label>
+                    </div>
+
                     <Button
                       type="submit"
                       size="lg"
                       className="w-full"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !consentRGPD}
                     >
                       {isSubmitting ? (
                         <>
@@ -259,10 +310,6 @@ const Contact = () => {
                         </>
                       )}
                     </Button>
-
-                    <p className="text-xs text-muted-foreground text-center">
-                      En soumettant ce formulaire, vous acceptez d'être recontacté par notre équipe.
-                    </p>
                   </form>
                 )}
               </div>
@@ -284,13 +331,13 @@ const Contact = () => {
               Notre zone d'intervention
             </h2>
             <p className="text-muted-foreground mb-8">
-              Nous intervenons dans tout le Tarn-et-Garonne et les départements limitrophes.
+              Nous intervenons autour de Montauban et dans tout le Tarn-et-Garonne.
             </p>
             <div className="bg-muted rounded-xl aspect-[2/1] flex items-center justify-center">
               <div className="text-center">
                 <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
-                <p className="font-display text-xl font-semibold text-foreground">Corbarieu (82370)</p>
-                <p className="text-muted-foreground">Rayon d'intervention : 50 km</p>
+                <p className="font-display text-xl font-semibold text-foreground">Montauban (82000)</p>
+                <p className="text-muted-foreground">Zone d'intervention : autour de Montauban</p>
               </div>
             </div>
           </motion.div>

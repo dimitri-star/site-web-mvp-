@@ -10,6 +10,11 @@ import Avis from "./pages/Avis";
 import APropos from "./pages/APropos";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import ElectriciteGenerale from "./pages/services/ElectriciteGenerale";
+import CourantsFaibles from "./pages/services/CourantsFaibles";
+import ChauffageClimatisation from "./pages/services/ChauffageClimatisation";
+import Eclairage from "./pages/services/Eclairage";
+import BorneRechargeVE from "./pages/services/BorneRechargeVE";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +27,11 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/electricite-generale" element={<ElectriciteGenerale />} />
+          <Route path="/services/courants-faibles" element={<CourantsFaibles />} />
+          <Route path="/services/chauffage-climatisation" element={<ChauffageClimatisation />} />
+          <Route path="/services/eclairage" element={<Eclairage />} />
+          <Route path="/services/borne-recharge-ve" element={<BorneRechargeVE />} />
           <Route path="/realisations" element={<Realisations />} />
           <Route path="/avis" element={<Avis />} />
           <Route path="/a-propos" element={<APropos />} />

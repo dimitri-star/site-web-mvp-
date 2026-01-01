@@ -23,15 +23,26 @@ export function Header() {
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-sm bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-xl">A</span>
+            <div className="relative h-12 flex items-center">
+              <img
+                src="/logo-gramaglia.png"
+                alt="Logo Gramaglia - Électricité générale"
+                className="h-12 w-auto object-contain"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.style.display = 'none';
+                }}
+              />
+              <div className="w-10 h-10 rounded-sm bg-primary flex items-center justify-center" id="logo-fallback" style={{ display: 'none' }}>
+                <span className="text-primary-foreground font-display font-bold text-xl">G</span>
+              </div>
             </div>
             <div className="hidden sm:block">
               <p className="font-display font-semibold text-foreground text-lg leading-tight">
-                Antunes et Fils
+                Gramaglia
               </p>
               <p className="text-xs text-muted-foreground tracking-wide uppercase">
-                Maçonnerie
+                Électricité générale
               </p>
             </div>
           </Link>
@@ -55,9 +66,9 @@ export function Header() {
 
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-4">
-            <a href="tel:0600000000" className="flex items-center gap-2 text-sm font-medium text-foreground">
+            <a href="tel:0563000000" className="flex items-center gap-2 text-sm font-medium text-foreground">
               <Phone className="w-4 h-4 text-primary" />
-              06 00 00 00 00
+              05 63 00 00 00
             </a>
             <Button asChild>
               <Link to="/contact">Devis gratuit</Link>
@@ -105,11 +116,11 @@ export function Header() {
               ))}
               <div className="pt-4 border-t border-border space-y-3">
                 <a
-                  href="tel:0600000000"
+                  href="tel:0563000000"
                   className="flex items-center gap-2 text-base font-medium text-foreground"
                 >
                   <Phone className="w-5 h-5 text-primary" />
-                  06 00 00 00 00
+                  05 63 00 00 00
                 </a>
                 <Button asChild className="w-full">
                   <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>

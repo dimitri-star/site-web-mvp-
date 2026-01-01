@@ -170,7 +170,7 @@ const Avis = () => {
               sur Google pour aider d'autres personnes dans leur choix.
             </p>
             <Button size="lg" variant="outline" asChild>
-              <a href="https://g.page/r/antunes-et-fils" target="_blank" rel="noopener noreferrer">
+              <a href="https://g.page/r/electricien-gramaglia" target="_blank" rel="noopener noreferrer">
                 Laisser un avis Google
                 <ArrowRight className="w-4 h-4" />
               </a>
@@ -203,7 +203,7 @@ const Avis = () => {
                 </Link>
               </Button>
               <Button variant="heroOutline" size="xl" asChild>
-                <a href="tel:0600000000">
+                <a href="tel:0563000000">
                   <Phone className="w-5 h-5" />
                   Nous appeler
                 </a>
