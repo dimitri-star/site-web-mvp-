@@ -1,0 +1,303 @@
+import { useState } from "react";
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Layout } from "@/components/Layout";
+import { useToast } from "@/hooks/use-toast";
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    
+    toast({
+      title: "Message envoyé !",
+      description: "Nous vous répondrons dans les plus brefs délais.",
+    });
+  };
+
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="py-20 md:py-28 bg-secondary/30">
+        <div className="container mx-auto px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <p className="text-primary font-medium text-sm uppercase tracking-wider mb-3">
+              Contact
+            </p>
+            <h1 className="font-display text-4xl md:text-5xl font-semibold text-foreground mb-6">
+              Parlons de votre projet
+            </h1>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              Une question, un projet en tête ? Contactez-nous par téléphone 
+              ou via le formulaire ci-dessous. Nous vous répondons rapidement.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-20 md:py-28">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="grid lg:grid-cols-5 gap-12">
+            {/* Contact Info */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:col-span-2 space-y-8"
+            >
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-foreground mb-6">
+                  Nos coordonnées
+                </h2>
+                
+                <div className="space-y-6">
+                  <a
+                    href="tel:0600000000"
+                    className="flex items-start gap-4 group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <Phone className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Téléphone</p>
+                      <p className="text-primary font-medium text-lg">06 00 00 00 00</p>
+                      <p className="text-sm text-muted-foreground">Appel direct ou SMS</p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="mailto:contact@antunesetfils.fr"
+                    className="flex items-start gap-4 group"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <Mail className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Email</p>
+                      <p className="text-primary font-medium">contact@antunesetfils.fr</p>
+                      <p className="text-sm text-muted-foreground">Réponse sous 24h</p>
+                    </div>
+                  </a>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Adresse</p>
+                      <p className="text-muted-foreground">Corbarieu (82370)</p>
+                      <p className="text-sm text-muted-foreground">Tarn-et-Garonne</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                      <Clock className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Horaires</p>
+                      <p className="text-muted-foreground">Lun - Ven : 8h - 18h</p>
+                      <p className="text-sm text-muted-foreground">Sam : sur rendez-vous</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick call CTA */}
+              <div className="bg-primary rounded-xl p-6 text-primary-foreground">
+                <h3 className="font-display text-xl font-semibold mb-2">
+                  Besoin d'une réponse rapide ?
+                </h3>
+                <p className="text-primary-foreground/80 text-sm mb-4">
+                  Appelez-nous directement pour discuter de votre projet.
+                </p>
+                <Button variant="secondary" size="lg" className="w-full" asChild>
+                  <a href="tel:0600000000">
+                    <Phone className="w-5 h-5" />
+                    Appeler maintenant
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+
+            {/* Contact Form */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="lg:col-span-3"
+            >
+              <div className="bg-card rounded-xl p-8 shadow-card border border-border/50">
+                <h2 className="font-display text-2xl font-semibold text-foreground mb-2">
+                  Demande de devis gratuit
+                </h2>
+                <p className="text-muted-foreground mb-8">
+                  Décrivez votre projet et nous vous recontacterons rapidement.
+                </p>
+
+                {isSubmitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="text-center py-12"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle className="w-8 h-8 text-primary" />
+                    </div>
+                    <h3 className="font-display text-2xl font-semibold text-foreground mb-2">
+                      Message envoyé !
+                    </h3>
+                    <p className="text-muted-foreground">
+                      Merci pour votre message. Nous vous répondrons dans les plus brefs délais.
+                    </p>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">Nom complet *</Label>
+                        <Input
+                          id="name"
+                          name="name"
+                          placeholder="Jean Dupont"
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Téléphone *</Label>
+                        <Input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          placeholder="06 00 00 00 00"
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="jean.dupont@email.fr"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="location">Commune du projet</Label>
+                      <Input
+                        id="location"
+                        name="location"
+                        placeholder="Montauban, Corbarieu..."
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="project">Type de projet *</Label>
+                      <select
+                        id="project"
+                        name="project"
+                        required
+                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <option value="">Sélectionnez un type de projet</option>
+                        <option value="construction">Construction neuve</option>
+                        <option value="renovation">Rénovation</option>
+                        <option value="extension">Extension / Agrandissement</option>
+                        <option value="exterieur">Aménagement extérieur</option>
+                        <option value="autre">Autre</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="message">Description du projet *</Label>
+                      <Textarea
+                        id="message"
+                        name="message"
+                        placeholder="Décrivez votre projet : type de travaux, surface, délais souhaités..."
+                        rows={5}
+                        required
+                      />
+                    </div>
+
+                    <Button
+                      type="submit"
+                      size="lg"
+                      className="w-full"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="animate-spin mr-2">⏳</span>
+                          Envoi en cours...
+                        </>
+                      ) : (
+                        <>
+                          Envoyer ma demande
+                          <Send className="w-4 h-4" />
+                        </>
+                      )}
+                    </Button>
+
+                    <p className="text-xs text-muted-foreground text-center">
+                      En soumettant ce formulaire, vous acceptez d'être recontacté par notre équipe.
+                    </p>
+                  </form>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Map placeholder */}
+      <section className="py-20 md:py-28 bg-secondary/30">
+        <div className="container mx-auto px-4 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <h2 className="font-display text-3xl font-semibold text-foreground mb-4">
+              Notre zone d'intervention
+            </h2>
+            <p className="text-muted-foreground mb-8">
+              Nous intervenons dans tout le Tarn-et-Garonne et les départements limitrophes.
+            </p>
+            <div className="bg-muted rounded-xl aspect-[2/1] flex items-center justify-center">
+              <div className="text-center">
+                <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
+                <p className="font-display text-xl font-semibold text-foreground">Corbarieu (82370)</p>
+                <p className="text-muted-foreground">Rayon d'intervention : 50 km</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Contact;
