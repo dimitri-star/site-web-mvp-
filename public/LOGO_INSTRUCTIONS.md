@@ -18,3 +18,4 @@ Le logo sera automatiquement affiché dans :
 
 Un fallback avec la lettre "G" sera affiché automatiquement jusqu'à ce que le logo soit ajouté.
 
+

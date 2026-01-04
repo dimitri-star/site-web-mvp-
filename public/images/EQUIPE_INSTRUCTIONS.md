@@ -18,3 +18,4 @@ Cette image sera utilisée comme :
 
 Photo de l'équipe Gramaglia (11-12 personnes) devant les camionnettes avec le logo "ELECTRICITE GRAMAGLIA Électricité générale" visible.
 
+

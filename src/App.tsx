@@ -9,6 +9,7 @@ import Realisations from "./pages/Realisations";
 import Avis from "./pages/Avis";
 import APropos from "./pages/APropos";
 import Contact from "./pages/Contact";
+import Devis from "./pages/Devis";
 import NotFound from "./pages/NotFound";
 import ElectriciteGenerale from "./pages/services/ElectriciteGenerale";
 import CourantsFaibles from "./pages/services/CourantsFaibles";
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/avis" element={<Avis />} />
           <Route path="/a-propos" element={<APropos />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/devis" element={<Devis />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

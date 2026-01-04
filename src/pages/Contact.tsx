@@ -318,29 +318,36 @@ const Contact = () => {
         </div>
       </section>
 
-      {/* Map placeholder */}
+      {/* Map */}
       <section className="py-20 md:py-28 bg-secondary/30">
         <div className="container mx-auto px-4 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center"
+            className="text-center mb-8"
           >
             <h2 className="font-display text-3xl font-semibold text-foreground mb-4">
               Notre zone d'intervention
             </h2>
-            <p className="text-muted-foreground mb-8">
+            <p className="text-muted-foreground">
               Nous intervenons autour de Montauban et dans tout le Tarn-et-Garonne.
             </p>
-            <div className="bg-muted rounded-xl aspect-[2/1] flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-12 h-12 text-primary mx-auto mb-4" />
-                <p className="font-display text-xl font-semibold text-foreground">Montauban (82000)</p>
-                <p className="text-muted-foreground">Zone d'intervention : autour de Montauban</p>
-              </div>
-            </div>
           </motion.div>
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-muted rounded-xl overflow-hidden aspect-[2/1]">
+              <iframe
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dRWTGQxEwl0Fng&q=${encodeURIComponent(`${company.location} ${company.postalCode}`)}`}
+                className="w-full h-full"
+              />
+            </div>
+          </div>
         </div>
       </section>
     </Layout>

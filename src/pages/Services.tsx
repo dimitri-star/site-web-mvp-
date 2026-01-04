@@ -38,10 +38,16 @@ const Services = () => {
             <h1 className="font-display text-4xl md:text-5xl font-semibold text-foreground mb-6">
               Des prestations complètes en électricité
             </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-muted-foreground text-lg leading-relaxed mb-8">
               De l'installation électrique neuve à la domotique, en passant par la mise en conformité 
               et les bornes de recharge, nous mettons notre expertise au service de tous vos projets électriques.
             </p>
+            <Button size="xl" asChild>
+              <Link to="/devis">
+                Demander un devis
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </Button>
           </motion.div>
         </div>
       </section>
